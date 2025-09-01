@@ -19,25 +19,28 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            tools:layout_editor_absoluteX="0dp"
-            tools:layout_editor_absoluteY="4dp">
+            android:padding="16dp">
 
             <TableRow
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="match_parent"
+                android:layout_marginBottom="8dp">
 
                 <TextView
                     android:id="@+id/textView2"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Nombre" />
+                    android:text="Nombre"
+                    android:layout_marginEnd="8dp"/>
 
                 <EditText
                     android:id="@+id/editTextNombre"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_weight="1"
                     android:ems="10"
-                    android:inputType="text" />
+                    android:inputType="text"
+                    android:hint="Ingrese nombre"/>
 
                 <Button
                     android:id="@+id/buttonNombre"
@@ -55,19 +58,22 @@
                     android:id="@+id/textView3"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Apellido" />
+                    android:text="Apellido"
+                    android:layout_marginEnd="8dp"/>
 
                 <EditText
                     android:id="@+id/editTextApellido"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_weight="1"
                     android:ems="10"
-                    android:inputType="text" />
+                    android:inputType="text"
+                    android:hint="Ingrese apellido"/>
 
                 <Button
                     android:id="@+id/buttonApellido"
-                    android:layout_width="78dp"
-                    android:layout_height="match_parent"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:text="Enviar" />
 
             </TableRow>
@@ -75,39 +81,94 @@
         </TableLayout>
 
         <LinearLayout
+            android:id="@+id/linearLayoutEdad"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             app:layout_constraintTop_toBottomOf="@id/tableLayout"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="16dp"
-            tools:layout_editor_absoluteX="41dp"
-            tools:layout_editor_absoluteY="317dp">
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="8dp"
+            android:gravity="center_vertical">
 
             <TextView
                 android:id="@+id/textEdad"
-                android:layout_width="46dp"
-                android:layout_height="35dp"
-                android:layout_weight="1"
-                android:text="Edad" />
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Edad"
+                android:layout_marginEnd="8dp"/>
 
             <EditText
                 android:id="@+id/editTextEdad"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:ems="10"
-                android:inputType="text" />
+                android:inputType="number"
+                android:hint="Ingrese edad"/>
 
             <Button
                 android:id="@+id/buttonEdad"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:text="Enviar" />
 
         </LinearLayout>
+
+        <TextView
+            android:id="@+id/textViewGenero"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Género"
+            app:layout_constraintTop_toTopOf="@+id/radioGroupGenero"
+            app:layout_constraintBottom_toBottomOf="@+id/radioGroupGenero"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginStart="16dp"/>
+
+        <RadioGroup
+            android:id="@+id/radioGroupGenero"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintTop_toBottomOf="@id/linearLayoutEdad"
+            app:layout_constraintStart_toEndOf="@id/textViewGenero"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="8dp">
+
+            <RadioButton
+                android:id="@+id/radioButtonFemenino"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Femenino" />
+
+            <RadioButton
+                android:id="@+id/radioButtonMasculino"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Masculino"
+                android:layout_marginStart="8dp"/>
+
+            <RadioButton
+                android:id="@+id/radioButtonVelociraptor"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="Velociraptor" />
+        </RadioGroup>
+
+        <Button
+            android:id="@+id/buttonRevisar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Revisar"
+            app:layout_constraintTop_toBottomOf="@id/radioGroupGenero"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="16dp"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

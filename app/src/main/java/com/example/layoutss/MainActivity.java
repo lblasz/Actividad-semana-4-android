@@ -5,15 +5,23 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import android.content.DialogInterface;
 
 public class MainActivity extends AppCompatActivity {
-    private EditText editTextNombre;
-    private Button buttonEnviarNombre;
-    private EditText editTextApellido;
-    private Button buttonEnviarApellido;
+    private EditText editTextNombre, editTextApellido, editTextEdad;
+    private Button buttonNombre, buttonApellido, buttonEdad, buttonRevisar;
+    private RadioGroup radioGroupGenero;
+
+    private String nombre = "";
+    private String apellido = "";
+    private String edad = "";
+    private String genero = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -21,32 +29,78 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         editTextNombre = findViewById(R.id.editTextNombre);
-        buttonEnviarNombre = findViewById(R.id.buttonNombre);
+        buttonNombre = findViewById(R.id.buttonNombre);
+        editTextApellido = findViewById(R.id.editTextApellido);
+        buttonApellido = findViewById(R.id.buttonApellido);
+        editTextEdad = findViewById(R.id.editTextEdad);
+        buttonEdad = findViewById(R.id.buttonEdad);
+        radioGroupGenero = findViewById(R.id.radioGroupGenero);
+        buttonRevisar = findViewById(R.id.buttonRevisar);
 
-        buttonEnviarNombre.setOnClickListener(new View.OnClickListener() {
+        buttonNombre.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String nombreIngresado = editTextNombre.getText().toString();
-                if (!nombreIngresado.isEmpty()) {
-                    Toast.makeText(MainActivity.this, "Nombre ingresado: " + nombreIngresado, Toast.LENGTH_LONG).show();
+                nombre = editTextNombre.getText().toString();
+                if (!nombre.isEmpty()) {
+                    Toast.makeText(MainActivity.this, "Nombre: " + nombre, Toast.LENGTH_SHORT).show();
                 } else {
                     Toast.makeText(MainActivity.this, "Por favor, ingresa un nombre", Toast.LENGTH_SHORT).show();
                 }
             }
         });
 
-        editTextApellido = findViewById(R.id.editTextApellido);
-        buttonEnviarApellido = findViewById(R.id.buttonApellido);
-
-        buttonEnviarApellido.setOnClickListener(new View.OnClickListener() {
+        buttonApellido.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String apellidoIngresado = editTextApellido.getText().toString();
-                if (!apellidoIngresado.isEmpty()) {
-                    Toast.makeText(MainActivity.this, "Apellido ingresado: " + apellidoIngresado, Toast.LENGTH_LONG).show();
+                apellido = editTextApellido.getText().toString();
+                if (!apellido.isEmpty()) {
+                    Toast.makeText(MainActivity.this, "Apellido: " + apellido, Toast.LENGTH_SHORT).show();
                 } else {
                     Toast.makeText(MainActivity.this, "Por favor, ingresa un apellido", Toast.LENGTH_SHORT).show();
                 }
+            }
+        });
+
+        buttonEdad.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                edad = editTextEdad.getText().toString();
+                if (!edad.isEmpty()) {
+                    Toast.makeText(MainActivity.this, "Edad: " + edad, Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(MainActivity.this, "Por favor, ingresa una edad", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+
+        buttonRevisar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                int selectedId = radioGroupGenero.getCheckedRadioButtonId();
+                if (selectedId != -1) {
+                    RadioButton selectedRadioButton = findViewById(selectedId);
+                    genero = selectedRadioButton.getText().toString();
+                } else {
+                    genero = "No especificado";
+                }
+
+                String resumen = "Resumen:\n" +
+                        "Nombre: " + (nombre.isEmpty() ? "No ingresado" : nombre) + "\n" +
+                        "Apellido: " + (apellido.isEmpty() ? "No ingresado" : apellido) + "\n" +
+                        "Edad: " + (edad.isEmpty() ? "No ingresada" : edad) + "\n" +
+                        "Género: " + genero;
+
+                AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this);
+                builder.setTitle("Resumen de Información");
+                builder.setMessage(resumen);
+                builder.setPositiveButton("Aceptar", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        dialog.dismiss();
+                    }
+                });
+                AlertDialog dialog = builder.create();
+                dialog.show();
             }
         });
     }
