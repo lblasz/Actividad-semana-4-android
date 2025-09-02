@@ -1,6 +1,7 @@
 
 package com.example.layoutss;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -17,6 +18,7 @@ public class MainActivity extends AppCompatActivity {
     private EditText editTextNombre, editTextApellido, editTextEdad;
     private Button buttonNombre, buttonApellido, buttonEdad, buttonRevisar;
     private RadioGroup radioGroupGenero;
+    private Button buttonVolver1;
 
     private String nombre = "";
     private String apellido = "";
@@ -36,6 +38,7 @@ public class MainActivity extends AppCompatActivity {
         buttonEdad = findViewById(R.id.buttonEdad);
         radioGroupGenero = findViewById(R.id.radioGroupGenero);
         buttonRevisar = findViewById(R.id.buttonRevisar);
+        buttonVolver1 = findViewById(R.id.buttonVolver1); // Asumiendo que el ID es buttonVolver1 en activity_main.xml
 
         buttonNombre.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -101,6 +104,16 @@ public class MainActivity extends AppCompatActivity {
                 });
                 AlertDialog dialog = builder.create();
                 dialog.show();
+            }
+        });
+
+        buttonVolver1.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(MainActivity.this, HomeActivity.class);
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                startActivity(intent);
+                finish(); // Cierra MainActivity
             }
         });
     }
